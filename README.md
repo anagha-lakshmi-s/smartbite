@@ -1,16 +1,45 @@
-# React + Vite
+# SmartBite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Beat the Queue. Own Your Break.**
 
-Currently, two official plugins are available:
+SmartBite is an interactive prototype for college canteen crowd intelligence and waiting-time prediction. It helps students check the crowd, compare counters, predict busy times and plan a visit, and it lets administrators simulate canteen activity.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+All figures are simulated estimates based on sample data and simple rules. The prototype does not use real sensors or cameras.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Dashboard with crowd gauge, average wait, peak hour, trend chart and best time to visit
+- Counter-wise queues and fastest counter recommendation (Main meals, Snacks, Juice, Fast food)
+- Crowd Prediction Studio and Smart Visit Planner for any day and time
+- Alerts for rising crowds, long queues, quiet periods, closed counters and events
+- Analytics with hourly, weekly and historical charts and a peak-hour heatmap
+- Admin control room: adjust the crowd, trigger a surge, advance the simulated time, open or close counters and change service speed
+- Event Impact Simulator for college events
+- Student and Admin views, light and dark themes, and state saved in local storage
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React (Vite), Recharts, lucide-react, React Context with useReducer, plain CSS.
+
+## Run it
+
+1. Install Node.js (LTS version).
+2. In the project folder, run:
+
+```
+npm install
+npm run dev
+```
+
+3. Open the link it prints, usually http://localhost:5173.
+
+## Project structure
+
+```
+src/
+  data/sampleData.js     sample counters, events and starting state
+  engine/engine.js       prediction, queue, wait and alert rules
+  store/SimContext.jsx   shared state and local storage
+  components/            layout and shared UI pieces
+  views/                 Dashboard, Counters, Predict, Alerts, Analytics, Admin
+```
